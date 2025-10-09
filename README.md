@@ -1,1 +1,2 @@
 # Klasa-XIIIF
+Kodi është një faqe PHP që shërben si konvertues monedhash midis Euro (EUR), Dollar Amerikan (USD), Jen Japonez (JPY), dhe Lek Shqiptar (ALL). Ai përmban një formular ku përdoruesi zgjedh monedhën burim, monedhën destinacion, dhe shumën për ta konvertuar. Në bazë të shkallëve fikse të këmbimit të definuara në kod, PHP kryen llogaritjen e konvertimit dhe shfaq rezultatin në të njëjtën faqe.
