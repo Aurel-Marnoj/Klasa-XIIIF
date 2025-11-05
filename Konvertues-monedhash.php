@@ -85,6 +85,11 @@
                 <option value="EUR" <?= (isset($_POST['fromCurrency']) && $_POST['fromCurrency'] == 'EUR') ? 'selected' : '' ?>>Euro (EUR)</option>
                 <option value="USD" <?= (isset($_POST['fromCurrency']) && $_POST['fromCurrency'] == 'USD') ? 'selected' : '' ?>>Dollar (USD)</option>
                 <option value="JPY" <?= (isset($_POST['fromCurrency']) && $_POST['fromCurrency'] == 'JPY') ? 'selected' : '' ?>>Jen (JPY)</option>
+                <option value="GBP" <?= (isset($_POST['fromCurrency']) && $_POST['fromCurrency'] == 'GBP') ? 'selected' : '' ?>>Paund (GBP)</option>
+                <option value="CHF" <?= (isset($_POST['fromCurrency']) && $_POST['fromCurrency'] == 'CHF') ? 'selected' : '' ?>>Frang Zvicerane (CHF)</option>
+                <option value="CAD" <?= (isset($_POST['fromCurrency']) && $_POST['fromCurrency'] == 'CAD') ? 'selected' : '' ?>>Dollar Kanadez (CAD)</option>
+                <option value="AUD" <?= (isset($_POST['fromCurrency']) && $_POST['fromCurrency'] == 'AUD') ? 'selected' : '' ?>>Dollar Australian (AUD)</option>
+                <option value="TRY" <?= (isset($_POST['fromCurrency']) && $_POST['fromCurrency'] == 'TRY') ? 'selected' : '' ?>>Lirë Turke (TRY)</option>
                 <option value="ALL" <?= (isset($_POST['fromCurrency']) && $_POST['fromCurrency'] == 'ALL') ? 'selected' : '' ?>>Lek (ALL)</option>
             </select>
 
@@ -93,6 +98,11 @@
                 <option value="EUR" <?= (isset($_POST['toCurrency']) && $_POST['toCurrency'] == 'EUR') ? 'selected' : '' ?>>Euro (EUR)</option>
                 <option value="USD" <?= (isset($_POST['toCurrency']) && $_POST['toCurrency'] == 'USD') ? 'selected' : '' ?>>Dollar (USD)</option>
                 <option value="JPY" <?= (isset($_POST['toCurrency']) && $_POST['toCurrency'] == 'JPY') ? 'selected' : '' ?>>Jen (JPY)</option>
+                <option value="GBP" <?= (isset($_POST['toCurrency']) && $_POST['toCurrency'] == 'GBP') ? 'selected' : '' ?>>Paund (GBP)</option>
+                <option value="CHF" <?= (isset($_POST['toCurrency']) && $_POST['toCurrency'] == 'CHF') ? 'selected' : '' ?>>Frang Zvicerane (CHF)</option>
+                <option value="CAD" <?= (isset($_POST['toCurrency']) && $_POST['toCurrency'] == 'CAD') ? 'selected' : '' ?>>Dollar Kanadez (CAD)</option>
+                <option value="AUD" <?= (isset($_POST['toCurrency']) && $_POST['toCurrency'] == 'AUD') ? 'selected' : '' ?>>Dollar Australian (AUD)</option>
+                <option value="TRY" <?= (isset($_POST['toCurrency']) && $_POST['toCurrency'] == 'TRY') ? 'selected' : '' ?>>Lirë Turke (TRY)</option>
                 <option value="ALL" <?= (isset($_POST['toCurrency']) && $_POST['toCurrency'] == 'ALL') ? 'selected' : '' ?>>Lek (ALL)</option>
             </select>
 
@@ -104,11 +114,17 @@
 
         <?php
         if ($_SERVER["REQUEST_METHOD"] === "POST") {
+            // Kurset e konvertimit në raport me Lekun (ALL)
             $ratesToALL = [
-                "EUR" => 107.00,
-                "USD" => 101.50,
-                "JPY" => 0.68,
-                "ALL" => 1
+                "EUR" => 107.00,  // Euro
+                "USD" => 101.50,  // Dollar amerikan
+                "JPY" => 0.68,    // Jen japonez
+                "GBP" => 125.00,  // Paund britanik
+                "CHF" => 112.50,  // Frang zvicerane
+                "CAD" => 74.30,   // Dollar kanadez
+                "AUD" => 66.20,   // Dollar australian
+                "TRY" => 3.20,    // Lirë turke
+                "ALL" => 1        // Lek
             ];
 
             $from = $_POST['fromCurrency'];
@@ -127,9 +143,9 @@
             if ($error) {
                 echo "<div class='error'>$error</div>";
             } else {
-                // Convert from source currency to ALL
+                // Konverton në lekë
                 $amountInALL = $amount * $ratesToALL[$from];
-                // Convert from ALL to target currency
+                // Nga leku në monedhën e dëshiruar
                 $convertedAmount = $amountInALL / $ratesToALL[$to];
                 $convertedAmount = round($convertedAmount, 2);
 
