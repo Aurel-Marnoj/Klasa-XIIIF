@@ -1,2 +1,21 @@
-# Klasa-XIIIF
-Kodi është një faqe PHP që shërben si konvertues monedhash midis Euro (EUR), Dollar Amerikan (USD), Jen Japonez (JPY), dhe Lek Shqiptar (ALL). Ai përmban një formular ku përdoruesi zgjedh monedhën burim, monedhën destinacion, dhe shumën për ta konvertuar. Në bazë të shkallëve fikse të këmbimit të definuara në kod, PHP kryen llogaritjen e konvertimit dhe shfaq rezultatin në të njëjtën faqe.
+💱 Konvertues Monedhash
+
+Një aplikacion i thjeshtë dhe i shpejtë për konvertimin e monedhave nga një valutë në tjetrën, duke përdorur kurset më të fundit të këmbimit.
+
+🚀 Funksionalitetet
+
+Konvertim i menjëhershëm midis monedhave euro dhe lek.
+
+Mbeshteje mbi te gjitha monedhat eruo dhe lek.
+
+Marrja e kurseve të këmbimit në kohë reale nga API të besueshme
+
+Ndërfaqe e thjeshtë dhe intuitive për përdoruesin
+
+Mbështetje për gjuhën shqipe
+
+🛠️ Teknologjitë e përdorura
+
+Frontend: HTML (sipas zgjedhjes)
+
+-Backend: PHP (sipas zgjedhjes)
